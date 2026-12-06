@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: kopinusa-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kopinusa_db
+      POSTGRES_USER: kopinusa
+      POSTGRES_PASSWORD: kopinusa_secret
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./server/schema_postgres.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./server/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+
+volumes:
+  pgdata:
