@@ -1,5 +1,6 @@
 import {
   Activity,
+  Code2,
   Coffee,
   ExternalLink,
   LayoutDashboard,
@@ -108,11 +109,17 @@ export function Sidebar({
       sublabel: 'logo · website · akses',
       icon: Settings,
     },
+    {
+      id: 'schema',
+      label: 'Skema & API',
+      sublabel: 'database · inspector',
+      icon: Code2,
+    },
   ];
 
   const visibleNavItems =
     currentUser.role === 'owner' || currentUser.accessLevel === 'full'
-      ? navItems.filter((item) => item.id !== 'pos')
+      ? navItems
       : currentUser.accessLevel === 'inventory'
         ? navItems.filter((item) => item.id === 'pos' || item.id === 'inventory')
         : navItems.filter(

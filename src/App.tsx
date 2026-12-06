@@ -7,6 +7,7 @@ import { MenuView } from './components/MenuView';
 import { OrdersPosView } from './components/OrdersPosView';
 import { OverviewView } from './components/OverviewView';
 import { SettingsView } from './components/SettingsView';
+import { SchemaApiView } from './components/SchemaApiView';
 import { ActiveTab, Sidebar } from './components/Sidebar';
 import { PRESENCE_BADGE, TeamPresenceView } from './components/TeamPresenceView';
 import { useCoffeeDatabase } from './hooks/useCoffeeDatabase';
@@ -302,9 +303,7 @@ export default function App() {
       ? ['pos', 'inventory']
       : ['pos', 'menu', 'customers'];
   const effectiveTab: ActiveTab = isFullAccess
-    ? activeTab === 'pos'
-      ? 'overview'
-      : activeTab
+    ? activeTab
     : allowedEmployeeTabs.includes(activeTab)
       ? activeTab
       : 'pos';
@@ -517,6 +516,7 @@ export default function App() {
               onImpersonateEmployee={handleImpersonateEmployee}
             />
           )}
+          {effectiveTab === 'schema' && isFullAccess && <SchemaApiView db={db} apiLogs={apiLogs} />}
           </div>
         </main>
       </div>

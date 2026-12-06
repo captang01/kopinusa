@@ -1,40 +1,48 @@
-# KopiNusa DB — Full-Stack Coffee Shop Database & POS
+# KopiNusa DB — Full-Stack Coffee Shop Dashboard
 
-Aplikasi manajemen kedai kopi full-stack berbasis **React + TypeScript + Tailwind CSS** dengan backend **Express REST API** dan database relasional **SQLite (`server/kopinusa.db`)** serta konfigurasi **PostgreSQL (`docker-compose.yml`)**.
+Aplikasi dashboard kedai kopi berbasis React + TypeScript + Vite, backend Express, dan database SQLite.
 
-## Struktur Database (6 Tabel Relasional)
-1. `customers` — Data member & poin loyalitas
-2. `inventory_items` — Stok biji kopi, susu, sirup, pastry, & kemasan
-3. `menu_items` — Katalog produk & harga jual
-4. `recipes` — Relasi Many-to-Many antara `menu_items` dan `inventory_items`
-5. `orders` — Header transaksi POS (`pending`, `brewing`, `ready`, `completed`, `cancelled`)
-6. `order_items` — Detail item pesanan
+## Menjalankan di Windows (cara paling mudah)
 
-Database SQLite siap pakai sudah tersedia dan terisi data awal di `server/kopinusa.db`.
+1. Install **Node.js LTS** (disarankan Node.js 22.12+).
+2. Extract ZIP ke folder biasa, misalnya `C:\xampp\htdocs\kopinusa_fullstack` atau `D:\Project\kopinusa_fullstack`. XAMPP tidak diperlukan karena aplikasi memakai Vite dan Node.js.
+3. Pastikan komputer terhubung ke internet saat instalasi dependency pertama kali.
+4. Klik dua kali file **`start-local.bat`**. Script akan membuat `.env` jika belum ada, menginstall dependency frontend/backend, lalu menjalankan API dan frontend pada dua terminal terpisah.
+5. Buka **http://localhost:5173**.
 
-## Cara Menjalankan (Lokal)
+### Akun demo
 
-1. Salin konfigurasi environment:
-   ```bash
-   cp .env.example .env
-   ```
-2. Install dependensi frontend & backend:
-   ```bash
-   npm install
-   cd server && npm install && cd ..
-   ```
-3. Jalankan Backend API + SQLite (Terminal 1):
-   ```bash
-   npm run server
-   ```
-4. Jalankan Frontend Vite (Terminal 2):
-   ```bash
-   npm run dev
-   ```
-5. Buka `http://localhost:5173` di browser.
+- Owner: `owner` / `owner123`
+- Kasir: `kasir` / `kasir123`
+- Barista: `budi.barista` / `budi123`
 
-## Opsi PostgreSQL via Docker
+### Menjalankan manual
+
+Terminal 1 (folder project):
+
 ```bash
-docker compose up -d
+npm install
+npm install --prefix server
+npm run server
 ```
-PostgreSQL akan otomatis menjalankan `server/schema_postgres.sql` dan `server/seed.sql`.
+
+Terminal 2 (folder project):
+
+```bash
+npm run dev
+```
+
+Buka `http://localhost:5173`. Cek backend melalui `http://localhost:3001/api/v1/health`.
+
+## Catatan penting
+
+- Frontend menggunakan penyimpanan browser (`localStorage`) untuk state dashboard saat ini. Backend Express dan SQLite tersedia sebagai API terpisah; API belum menjadi sumber data utama seluruh aksi UI. API log di tampilan inspector adalah log aksi UI, bukan bukti bahwa setiap mutasi sudah dikirim ke server.
+- Data demo SQLite berada di `server/kopinusa.db`. Jangan hapus file ini jika ingin mempertahankan data database.
+- Untuk PostgreSQL opsional, gunakan `docker compose up -d` jika Docker Desktop sudah terpasang.
+
+## Troubleshooting
+
+- Jika `localhost:5173` tidak terbuka, pastikan jendela terminal **KopiNusa Frontend** masih berjalan dan tidak menampilkan error.
+- Jika port 5173 sedang dipakai aplikasi lain, hentikan aplikasi tersebut lalu jalankan ulang `start-local.bat`.
+- Jika muncul error dependency, hapus folder `node_modules` dan `server\node_modules`, kemudian jalankan ulang `start-local.bat`.
+- Jika halaman kosong setelah sebelumnya pernah login, hapus data situs untuk `localhost` di browser atau gunakan mode Incognito untuk menguji akun demo.
